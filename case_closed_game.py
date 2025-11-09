@@ -105,20 +105,20 @@ class Agent:
             return False
 
         if use_boost and self.boosts_remaining <= 0:
-            print(f'Agent {self.agent_id} tried to boost but has no boosts remaining')
+            # print(f'Agent {self.agent_id} tried to boost but has no boosts remaining')
             use_boost = False
         
         num_moves = 2 if use_boost else 1
         
         if use_boost:
             self.boosts_remaining -= 1
-            print(f'Agent {self.agent_id} used boost! ({self.boosts_remaining} remaining)')
+            # print(f'Agent {self.agent_id} used boost! ({self.boosts_remaining} remaining)')
         
         for move_num in range(num_moves):
             cur_dx, cur_dy = self.direction.value
             req_dx, req_dy = direction.value
             if (req_dx, req_dy) == (-cur_dx, -cur_dy):
-                print('invalid move')
+                # print('invalid move')
                 continue  # Skip this move if invalid direction
             
             head = self.trail[-1]
@@ -181,28 +181,28 @@ class Game:
     def step(self, dir1: Direction, dir2: Direction, boost1: bool = False, boost2: bool = False):
         """Advances the game by one step, moving both agents."""
         if self.turns >= 200:
-            print("Max turns reached. Checking trail lengths...")
+            # print("Max turns reached. Checking trail lengths...")
             if self.agent1.length > self.agent2.length:
-                print(f"Agent 1 wins with trail length {self.agent1.length} vs {self.agent2.length}")
+                # print(f"Agent 1 wins with trail length {self.agent1.length} vs {self.agent2.length}")
                 return GameResult.AGENT1_WIN
             elif self.agent2.length > self.agent1.length:
-                print(f"Agent 2 wins with trail length {self.agent2.length} vs {self.agent1.length}")
+                # print(f"Agent 2 wins with trail length {self.agent2.length} vs {self.agent1.length}")
                 return GameResult.AGENT2_WIN
             else:
-                print(f"Draw - both agents have trail length {self.agent1.length}")
+                # print(f"Draw - both agents have trail length {self.agent1.length}")
                 return GameResult.DRAW
         
         agent_one_alive = self.agent1.move(dir1, other_agent=self.agent2, use_boost=boost1)
         agent_two_alive = self.agent2.move(dir2, other_agent=self.agent1, use_boost=boost2)
 
         if not agent_one_alive and not agent_two_alive:
-            print("Both agents have crashed.")
+            # print("Both agents have crashed.")
             return GameResult.DRAW
         elif not agent_one_alive:
-            print("Agent 1 has crashed.")
+            # print("Agent 1 has crashed.")
             return GameResult.AGENT2_WIN
         elif not agent_two_alive:
-            print("Agent 2 has crashed.")
+            # print("Agent 2 has crashed.")
             return GameResult.AGENT1_WIN
 
         self.turns += 1
